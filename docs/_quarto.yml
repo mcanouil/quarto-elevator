@@ -30,10 +30,10 @@ website:
   repo-url: https://github.com/mcanouil/quarto-elevator
   open-graph:
     image: assets/social/og-image.png
-    image-alt: "The quarto-elevator social card: the extension name and the \"shortcode\" badge over the line \"Add a delightful 'back to top' elevator button, with music\", beside a dark code window showing document.qmd."
+    image-alt: "Social card for quarto-elevator: the name over the line 'Port elevator.js: a back-to-top button that rides up like a lift, with music.', with the type shortcode under a thin line."
   twitter-card:
     image: assets/social/og-image.png
-    image-alt: "The quarto-elevator social card: the extension name and the \"shortcode\" badge over the line \"Add a delightful 'back to top' elevator button, with music\", beside a dark code window showing document.qmd."
+    image-alt: "Social card for quarto-elevator: the name over the line 'Port elevator.js: a back-to-top button that rides up like a lift, with music.', with the type shortcode under a thin line."
   # The Quarto project root is `docs/`, so without this every edit and issue
   # link points at a path one level up from the page it was built for.
   repo-subdir: docs
