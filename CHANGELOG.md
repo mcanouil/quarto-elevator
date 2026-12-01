@@ -2,7 +2,8 @@
 
 ## Unreleased
 
-- build: Update the vendored schema modules.
+- build: Update the vendored modules to quarto-lua-modules 2.15.0 and the schema validator to 2.5.0.
+  The schema check can now fail a render when `QUARTO_SCHEMA_STRICT=1` is set.
 
 ## 1.6.2 (2026-11-17)
 
