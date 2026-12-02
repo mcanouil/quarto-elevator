@@ -1,0 +1,13 @@
+---
+title: "Shortcode in block context, disabled"
+extensions:
+  elevator:
+    enabled: false
+format: html
+---
+
+Before.
+
+{{< elevator "Go up" >}}
+
+After.

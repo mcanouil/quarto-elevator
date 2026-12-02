@@ -109,21 +109,6 @@ local function parse_volume(raw_value)
   return number
 end
 
---- Determine whether the document opts out of the elevator entirely via the
---- `extensions.elevator.enabled: false` metadata flag.
---- @param meta table|nil The document metadata passed by Quarto
---- @return boolean True when the shortcode should render nothing
-local function is_globally_disabled(meta)
-  if type(meta) ~= 'table' then return false end
-  local ext = meta.extensions
-  if type(ext) ~= 'table' then return false end
-  local elevator_meta = ext.elevator
-  if type(elevator_meta) ~= 'table' or elevator_meta.enabled == nil then
-    return false
-  end
-  return not parse_boolean(elevator_meta.enabled, true)
-end
-
 --- Warn (once per render) when the default `ding.mp3` resource cannot be
 --- located alongside this Lua filter. Returns the resolved path on success.
 --- @return string|nil The resolved path to the default audio, or nil when missing
@@ -199,21 +184,14 @@ end
 ---
 --- @param args table Positional arguments (button text, optional target id)
 --- @param kwargs table Named arguments
---- @param meta table Document metadata (used for the global disable flag and the schema check)
 --- @return pandoc.RawInline|pandoc.Null HTML button or Null for non-HTML formats
 --- @usage {{< elevator >}}
 --- @usage {{< elevator "Back to top" >}}
 --- @usage {{< elevator "Go up" "header" audio="music.mp3" end="ding.mp3" volume=0.5 loop-audio=false shortcut="t" >}}
-local function elevator(args, kwargs, meta)
+local function elevator(args, kwargs)
   checker:call('elevator', args, kwargs)
 
   if not quarto.doc.is_format('html:js') then
-    return pandoc.Null()
-  end
-
-  checker:options(meta)
-
-  if is_globally_disabled(meta) then
     return pandoc.Null()
   end
 
@@ -361,7 +339,9 @@ end
 
 --- Module export table.
 --- Defines the shortcode available to Quarto for elevator scroll-to-top functionality.
+--- `check.shortcode` checks the document options once and renders nothing when
+--- `extensions.elevator.enabled` is false.
 --- @type table<string, function>
 return {
-  ['elevator'] = elevator
+  ['elevator'] = check.shortcode(checker, elevator)
 }
