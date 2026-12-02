@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 1.7.0 (2026-12-02)
+
 - feat: Add the guard for the `enabled` switch, so a page with `extensions.elevator.enabled: false` renders without the button and the script.
   The shortcode checks the document options once, whatever the output format.
 
