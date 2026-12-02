@@ -1,7 +1,0 @@
-title: Elevator.js
-author: Mickaël Canouil
-version: 1.6.3
-quarto-required: ">=1.11.9"
-contributes:
-  shortcodes:
-    - elevator.lua

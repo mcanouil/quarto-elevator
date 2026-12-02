@@ -7,3 +7,6 @@ index.html
 /.quarto/
 **/*.quarto_ipynb
 /_site/
+/tests/_site/
+/tests/_extensions/
+/tests/ding.mp3
