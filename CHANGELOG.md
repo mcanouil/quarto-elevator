@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- feat: Add the guard for the `enabled` switch, so a page with `extensions.elevator.enabled: false` renders without the button and the script.
+  The shortcode checks the document options once, whatever the output format.
+
 ## 1.6.3 (2026-12-01)
 
 - build: Update the vendored modules to quarto-lua-modules 2.15.0 and the schema validator to 2.5.0.
