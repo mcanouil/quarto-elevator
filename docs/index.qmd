@@ -10,6 +10,7 @@ page-layout: full
 title-block-style: none
 toc: false
 anchor-sections: false
+lightbox: auto
 ---
 
 ::: {.atelier-landing}
@@ -67,6 +68,23 @@ A back-to-top link is a solved problem, and a dull one.
 
 `elevator` wires that into Quarto as a shortcode.
 One line gives you the button, the script, and the bundled arrival sound.
+
+## See it in action
+
+The sample is a long page that ends with the button.
+The clip scrolls down to the button and clicks it, and the page rides back to the top.
+
+{{< clip assets/gallery/elevator-clip.mp4 poster=assets/gallery/elevator-poster.png loop >}}
+
+The button sits at the end of the page, in the light and the dark scheme of the page.
+
+::: {layout-ncol=2}
+
+![Light scheme](assets/gallery/elevator-html-light.png){group="html" fig-alt="The end of a long page in the light scheme, with the outlined button Return to the top! under the last section." width="1280" height="800" loading="lazy"}
+
+![Dark scheme](assets/gallery/elevator-html-dark.png){group="html" fig-alt="The end of the same page in the dark scheme, with the outlined button Return to the top! under the last section." width="1280" height="800" loading="lazy"}
+
+:::
 
 ## Quick start
 

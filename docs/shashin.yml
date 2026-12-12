@@ -1,0 +1,41 @@
+version: 1
+root: ..
+build: _samples
+output: assets/gallery
+base-path: "/quarto-elevator"
+inputs:
+  - _samples
+  - ../_extensions/elevator
+  - _scripts/capture.sh
+  - _scripts/render-samples.sh
+  - _scripts/sync-extension.sh
+shots:
+  - name: elevator-clip
+    source: _output/elevator.html
+    kind: video
+    viewport: {width: 960, height: 540}
+    aria-label: "A long page is scrolled to its end, and the back-to-top button rides it up again."
+    description: "The page opens at its title. The reader scrolls down through seven short sections to the end of the page, where a button labelled Return to the top! appears. The reader clicks it, and the page scrolls back up slowly until the title shows again."
+    steps:
+      - wait: 800
+      - scroll: 4000
+      - wait: 1000
+      - click: ".elevator-button"
+      - wait: 7000
+  - name: elevator-poster
+    source: _output/elevator.html
+    kind: html
+    viewport: {width: 960, height: 540}
+  - name: elevator-html-light
+    source: _output/elevator.html
+    kind: html
+    viewport: {width: 1280, height: 800}
+    steps:
+      - scroll: 6000
+  - name: elevator-html-dark
+    source: _output/elevator.html
+    kind: html
+    scheme: dark
+    viewport: {width: 1280, height: 800}
+    steps:
+      - scroll: 6000
