@@ -111,7 +111,7 @@ local function audio_value_js(path, bundled)
   if bundled and bundle_place == 'dependency' then
     local name = str.escape_js_string(path)
     return '(function (s) { return s ? new URL("' .. name .. '", s.src).href : "' .. name ..
-      '"; })(document.querySelector(\'script[src*="elevatorjs/"][src$="/elevator.min.js"]\'))'
+      '"; })(document.querySelector(\'script[src*="elevatorjs"][src$="/elevator.min.js"]\'))'
   end
   return '"' .. str.escape_js_string(path) .. '"'
 end

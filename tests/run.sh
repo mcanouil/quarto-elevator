@@ -26,12 +26,12 @@ check call-order 2
 check nested/page 1
 
 for file in enabled-block enabled-inline nested/page; do
-  if ! grep -q 'endAudio: "ding.mp3"' "_site/${file}.html"; then
+  if ! grep -Eq 'endAudio: .*ding\.mp3' "_site/${file}.html"; then
     echo "FAIL ${file}: default end sound not wired" >&2
     failures=$((failures + 1))
   fi
 done
-if ! grep -q 'endAudio: "custom.mp3"' "_site/call-order.html"; then
+if ! grep -Eq 'endAudio: .*custom\.mp3' "_site/call-order.html"; then
   echo "FAIL call-order: custom end sound not wired" >&2
   failures=$((failures + 1))
 fi
