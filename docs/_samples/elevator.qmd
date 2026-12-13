@@ -1,0 +1,116 @@
+---
+title: "Elevator"
+subtitle: "A back-to-top button that takes its time."
+format:
+  html:
+    theme:
+      light: cosmo
+      dark: darkly
+    respect-user-color-scheme: true
+    toc: false
+    output-file: elevator.html
+---
+
+## Why a lift
+
+A back-to-top link is a solved problem, and a dull one.
+
+Elevator.js solves it differently: the page rides back up at a leisurely pace while elevator music plays.
+
+The ride ends with a ding, as a lift would.
+
+The ride ends with a ding, as a lift would.
+
+Elevator.js solves it differently: the page rides back up at a leisurely pace while elevator music plays.
+
+A back-to-top link is a solved problem, and a dull one.
+
+## The ride
+
+The button keeps the reader in the page.
+
+The scroll is slow, so the reader sees each section pass on the way up.
+
+A long page makes a long ride.
+
+A long page makes a long ride.
+
+The scroll is slow, so the reader sees each section pass on the way up.
+
+The button keeps the reader in the page.
+
+## The music
+
+The extension plays a bundled tune while the page moves.
+
+A short ding sounds when the page arrives.
+
+Both sounds can be replaced with your own files.
+
+Both sounds can be replaced with your own files.
+
+A short ding sounds when the page arrives.
+
+The extension plays a bundled tune while the page moves.
+
+## The target
+
+A target is the identifier of an element.
+
+The ride stops there instead of at the top of the page.
+
+Write the identifier without its leading hash.
+
+Write the identifier without its leading hash.
+
+The ride stops there instead of at the top of the page.
+
+A target is the identifier of an element.
+
+## The label
+
+The label is the text of the button.
+
+It is also the name that a screen reader announces.
+
+Write a label that says where the button goes.
+
+Write a label that says where the button goes.
+
+It is also the name that a screen reader announces.
+
+The label is the text of the button.
+
+## The shortcut
+
+A keyboard shortcut can start the ride without the pointer.
+
+Choose a key that the page does not use already.
+
+The shortcut works from anywhere on the page.
+
+The shortcut works from anywhere on the page.
+
+Choose a key that the page does not use already.
+
+A keyboard shortcut can start the ride without the pointer.
+
+## The limits
+
+A page carries one working button.
+
+The script wires itself to the first button it finds.
+
+Other formats than HTML get nothing.
+
+Other formats than HTML get nothing.
+
+The script wires itself to the first button it finds.
+
+A page carries one working button.
+
+## Ride up
+
+Press the button to ride back to the top.
+
+{{< elevator end="data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=" >}}
