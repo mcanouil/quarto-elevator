@@ -55,7 +55,7 @@ local dependency_registered = false
 --- Where the bundled sounds end up: `'document'` (beside the rendered
 --- document, Quarto 1) or `'dependency'` (beside `elevator.min.js`, Quarto 2).
 --- Set when the dependency is registered.
---- @type string
+--- @type 'document'|'dependency'
 local bundle_place = 'document'
 
 --- Module-level guard ensuring the missing-default warning fires at most once
@@ -111,7 +111,7 @@ local function audio_value_js(path, bundled)
   if bundled and bundle_place == 'dependency' then
     local name = str.escape_js_string(path)
     return '(function (s) { return s ? new URL("' .. name .. '", s.src).href : "' .. name ..
-      '"; })(document.querySelector(\'script[src$="elevator.min.js"]\'))'
+      '"; })(document.querySelector(\'script[src*="elevatorjs/"][src$="/elevator.min.js"]\'))'
   end
   return '"' .. str.escape_js_string(path) .. '"'
 end

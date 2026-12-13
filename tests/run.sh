@@ -25,16 +25,23 @@ check disabled-inline 0
 check call-order 2
 check nested/page 1
 
-for file in call-order nested/page; do
-  if ! grep -q 'endAudio:' "_site/${file}.html"; then
-    echo "FAIL ${file}: no end sound wired" >&2
+for file in enabled-block enabled-inline nested/page; do
+  if ! grep -q 'endAudio: "ding.mp3"' "_site/${file}.html"; then
+    echo "FAIL ${file}: default end sound not wired" >&2
     failures=$((failures + 1))
   fi
 done
+if ! grep -q 'endAudio: "custom.mp3"' "_site/call-order.html"; then
+  echo "FAIL call-order: custom end sound not wired" >&2
+  failures=$((failures + 1))
+fi
 
 # A non-HTML format renders without the shortcode.
 if [ ! -f _site/non-html.docx ]; then
   echo "FAIL non-html: no docx output" >&2
+  failures=$((failures + 1))
+elif [ "$(pandoc _site/non-html.docx -t native)" != "[]" ]; then
+  echo "FAIL non-html: docx is not empty" >&2
   failures=$((failures + 1))
 else
   echo "ok   non-html"

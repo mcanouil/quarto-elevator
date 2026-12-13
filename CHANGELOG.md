@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-- fix: Play the bundled sounds under Quarto 2.
+- fix: Play the bundled sounds under Quarto 2. (#65)
 
 ## 1.7.0 (2026-12-02)
 
