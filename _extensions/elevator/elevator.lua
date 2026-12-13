@@ -109,8 +109,9 @@ end
 --- @return string JavaScript expression
 local function audio_value_js(path, bundled)
   if bundled and bundle_place == 'dependency' then
-    return 'new URL("' .. str.escape_js_string(path) ..
-      '", document.querySelector(\'script[src$="elevator.min.js"]\').src).href'
+    local name = str.escape_js_string(path)
+    return '(function (s) { return s ? new URL("' .. name .. '", s.src).href : "' .. name ..
+      '"; })(document.querySelector(\'script[src$="elevator.min.js"]\'))'
   end
   return '"' .. str.escape_js_string(path) .. '"'
 end

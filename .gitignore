@@ -10,3 +10,4 @@ index.html
 /tests/_site/
 /tests/_extensions/
 /tests/ding.mp3
+/tests/**/ding.mp3

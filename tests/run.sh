@@ -25,6 +25,13 @@ check disabled-inline 0
 check call-order 2
 check nested/page 1
 
+for file in call-order nested/page; do
+  if ! grep -q 'endAudio:' "_site/${file}.html"; then
+    echo "FAIL ${file}: no end sound wired" >&2
+    failures=$((failures + 1))
+  fi
+done
+
 # A non-HTML format renders without the shortcode.
 if [ ! -f _site/non-html.docx ]; then
   echo "FAIL non-html: no docx output" >&2
