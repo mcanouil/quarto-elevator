@@ -7,3 +7,6 @@ project:
     - enabled-inline.qmd
     - disabled-block.qmd
     - disabled-inline.qmd
+    - call-order.qmd
+    - nested/page.qmd
+    - non-html.qmd

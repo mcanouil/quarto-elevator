@@ -1,0 +1,6 @@
+---
+title: "Non-HTML output"
+format: docx
+---
+
+{{< elevator >}}

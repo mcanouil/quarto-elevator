@@ -11,6 +11,7 @@ local EXTENSION = 'elevator'
 --- Load modules
 local str = require(quarto.utils.resolve_path('_vendor/quarto-lua-modules/string.lua'):gsub('%.lua$', ''))
 local html_mod = require(quarto.utils.resolve_path('_vendor/quarto-lua-modules/html.lua'):gsub('%.lua$', ''))
+local engine = require(quarto.utils.resolve_path('_vendor/quarto-lua-modules/engine.lua'):gsub('%.lua$', ''))
 local log = require(quarto.utils.resolve_path('_vendor/quarto-lua-modules/logging.lua'):gsub('%.lua$', ''))
 local schema = require(quarto.utils.resolve_path('_vendor/quarto-wizard/schema.lua'):gsub('%.lua$', ''))
 local check = require(quarto.utils.resolve_path('_vendor/quarto-lua-modules/schema-check.lua'):gsub('%.lua$', ''))
@@ -46,6 +47,17 @@ local NAMED_SOUNDS = {
 --- @type boolean
 local default_audio_registered = false
 
+--- Module-level guard preventing the `elevatorjs` dependency from being
+--- registered more than once per Quarto render.
+--- @type boolean
+local dependency_registered = false
+
+--- Where the bundled sounds end up: `'document'` (beside the rendered
+--- document, Quarto 1) or `'dependency'` (beside `elevator.min.js`, Quarto 2).
+--- Set when the dependency is registered.
+--- @type 'document'|'dependency'
+local bundle_place = 'document'
+
 --- Module-level guard ensuring the missing-default warning fires at most once
 --- per Quarto render to avoid log spam when the shortcode is used repeatedly.
 --- @type boolean
@@ -76,15 +88,48 @@ end
 --- bundled filenames. Empty input returns an empty string.
 --- @param reference string The raw audio value supplied by the user
 --- @return string Resolved audio path (possibly the original value)
+--- @return boolean True when the path is a sound bundled with the extension
 local function resolve_audio(reference)
-  if str.is_empty(reference) then return '' end
+  if str.is_empty(reference) then return '', false end
   local key = reference:lower()
   local bundled = NAMED_SOUNDS[key]
   if bundled then
-    quarto.doc.add_format_resource(bundled)
-    return bundled
+    engine.add_format_resource(bundled)
+    return bundled, true
   end
-  return reference
+  return reference, false
+end
+
+--- Build the JavaScript value of an audio option.
+--- A bundled sound sits beside `elevator.min.js` when the sounds travel with
+--- the dependency, so its URL is resolved against the address of that script.
+--- In every other case the path is used as given.
+--- @param path string The resolved audio path
+--- @param bundled boolean Whether the path is a sound bundled with the extension
+--- @return string JavaScript expression
+local function audio_value_js(path, bundled)
+  if bundled and bundle_place == 'dependency' then
+    local name = str.escape_js_string(path)
+    return '(function (s) { return s ? new URL("' .. name .. '", s.src).href : "' .. name ..
+      '"; })(document.querySelector(\'script[src*="elevatorjs"][src$="/elevator.min.js"]\'))'
+  end
+  return '"' .. str.escape_js_string(path) .. '"'
+end
+
+--- List every sound bundled with the extension, each once: the default end
+--- sound and the values of `NAMED_SOUNDS`.
+--- @return string[] File names, sorted
+local function bundled_files()
+  local seen = { [DEFAULT_END_AUDIO] = true }
+  local files = { DEFAULT_END_AUDIO }
+  for _, file in pairs(NAMED_SOUNDS) do
+    if not seen[file] then
+      seen[file] = true
+      table.insert(files, file)
+    end
+  end
+  table.sort(files)
+  return files
 end
 
 --- Validate and clamp a volume value to the range supported by HTMLAudioElement.
@@ -184,7 +229,7 @@ end
 ---
 --- @param args table Positional arguments (button text, optional target id)
 --- @param kwargs table Named arguments
---- @return pandoc.RawInline|pandoc.Null HTML button or Null for non-HTML formats
+--- @return pandoc.RawInline|table HTML button, or an empty list for non-HTML formats
 --- @usage {{< elevator >}}
 --- @usage {{< elevator "Back to top" >}}
 --- @usage {{< elevator "Go up" "header" audio="music.mp3" end="ding.mp3" volume=0.5 loop-audio=false shortcut="t" >}}
@@ -192,13 +237,19 @@ local function elevator(args, kwargs)
   checker:call('elevator', args, kwargs)
 
   if not quarto.doc.is_format('html:js') then
-    return pandoc.Null()
+    return {}
   end
 
-  html_mod.ensure_html_dependency({
-    name = 'elevatorjs',
-    scripts = { 'elevator.min.js' }
-  })
+  if not dependency_registered then
+    local dependency, place = engine.bundle_resources({
+      name = 'elevatorjs',
+      version = html_mod.get_extension_version(),
+      scripts = { 'elevator.min.js' }
+    }, bundled_files())
+    bundle_place = place
+    engine.add_html_dependency(dependency)
+    dependency_registered = true
+  end
 
   --- @type string Text to display on the button
   local text_button = 'Return to the top!'
@@ -215,20 +266,22 @@ local function elevator(args, kwargs)
   end
 
   --- @type string Resolved path to the main audio file (played while scrolling)
-  local main_audio = resolve_audio(str.stringify(kwargs['audio']))
+  local main_audio, main_audio_bundled = resolve_audio(str.stringify(kwargs['audio']))
 
   --- @type string Resolved path to the end audio file (played at completion)
   local end_audio_raw = str.stringify(kwargs['end'])
   local end_audio
+  local end_audio_bundled
   if str.is_empty(end_audio_raw) then
     end_audio = DEFAULT_END_AUDIO
+    end_audio_bundled = true
     if not default_audio_registered then
       ensure_default_audio()
-      quarto.doc.add_format_resource(end_audio)
+      engine.add_format_resource(end_audio)
       default_audio_registered = true
     end
   else
-    end_audio = resolve_audio(end_audio_raw)
+    end_audio, end_audio_bundled = resolve_audio(end_audio_raw)
   end
 
   --- @type number|nil Audio playback volume in [0.0, 1.0]
@@ -242,12 +295,12 @@ local function elevator(args, kwargs)
 
   local main_audio_js = ''
   if not str.is_empty(main_audio) then
-    main_audio_js = '      mainAudio: "' .. str.escape_js_string(main_audio) .. '",'
+    main_audio_js = '      mainAudio: ' .. audio_value_js(main_audio, main_audio_bundled) .. ','
   end
 
   local end_audio_js = ''
   if not str.is_empty(end_audio) then
-    end_audio_js = '      endAudio: "' .. str.escape_js_string(end_audio) .. '",'
+    end_audio_js = '      endAudio: ' .. audio_value_js(end_audio, end_audio_bundled) .. ','
   end
 
   local loop_audio_js = '      loopAudio: ' .. tostring(loop_audio) .. ','
