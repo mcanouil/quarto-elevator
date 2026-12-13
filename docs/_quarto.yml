@@ -117,6 +117,8 @@ extensions:
   # scalar here, without a second copy of the string.
   atelier:
     site-url: *site-url
+  clip:
+    strict: true
   gitlink:
     # Widget only: the platform and repository come from `website.repo-url`, and
     # in-text reference rewriting stays off so prose is left alone.
