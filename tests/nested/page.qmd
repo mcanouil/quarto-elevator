@@ -1,0 +1,6 @@
+---
+title: "Default end sound in a sub-directory"
+format: html
+---
+
+{{< elevator >}}

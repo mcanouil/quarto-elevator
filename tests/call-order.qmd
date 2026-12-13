@@ -1,0 +1,8 @@
+---
+title: "Custom end sound first, default second"
+format: html
+---
+
+{{< elevator end="custom.mp3" >}}
+
+{{< elevator >}}

@@ -22,6 +22,16 @@ check enabled-block 1
 check enabled-inline 1
 check disabled-block 0
 check disabled-inline 0
+check call-order 2
+check nested/page 1
+
+# A non-HTML format renders without the shortcode.
+if [ ! -f _site/non-html.docx ]; then
+  echo "FAIL non-html: no docx output" >&2
+  failures=$((failures + 1))
+else
+  echo "ok   non-html"
+fi
 
 # A disabled call leaves no wiring script and no empty paragraph.
 for file in disabled-block disabled-inline; do
