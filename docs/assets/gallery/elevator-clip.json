@@ -1,5 +1,5 @@
 {
   "aria-label": "A long page is scrolled to its end, and the back-to-top button rides it up again.",
-  "description": "The page opens at its title. The reader scrolls down through seven short sections to the end of the page, where a button labelled Return to the top! appears. The reader clicks it, and the page scrolls back up slowly until the title shows again.",
-  "duration": 9.28
+  "description": "The page opens at its title. The reader scrolls down through seven short sections to the end of the page, where a button labelled Return to the top! appears. The reader clicks it, and the page scrolls back up in one smooth ride until the title shows again.",
+  "duration": 6.36
 }

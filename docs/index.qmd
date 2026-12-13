@@ -80,9 +80,9 @@ The button sits at the end of the page, in the light and the dark scheme of the 
 
 ::: {layout-ncol=2}
 
-![Light scheme](assets/gallery/elevator-html-light.png){group="html" fig-alt="The end of a long page in the light scheme, with the outlined button Return to the top! under the last section." width="1280" height="800" loading="lazy"}
+![Light scheme](assets/gallery/elevator-html-light.png){group="html" fig-alt="The end of a long page in the light scheme, with the outlined button Return to the top! under the last section." width="800" height="500" loading="lazy"}
 
-![Dark scheme](assets/gallery/elevator-html-dark.png){group="html" fig-alt="The end of the same page in the dark scheme, with the outlined button Return to the top! under the last section." width="1280" height="800" loading="lazy"}
+![Dark scheme](assets/gallery/elevator-html-dark.png){group="html" fig-alt="The end of the same page in the dark scheme, with the outlined button Return to the top! under the last section." width="800" height="500" loading="lazy"}
 
 :::
 
