@@ -74,7 +74,7 @@ One line gives you the button, the script, and the bundled arrival sound.
 The sample is a long page that ends with the button.
 The clip scrolls down to the button and clicks it, and the page rides back to the top.
 
-{{< clip assets/gallery/elevator-clip.mp4 poster=assets/gallery/elevator-poster.png loop >}}
+{{< clip assets/gallery/elevator-clip.mp4 poster=assets/gallery/elevator-poster.png autoplay loop >}}
 
 The button sits at the end of the page, in the light and the dark scheme of the page.
 
