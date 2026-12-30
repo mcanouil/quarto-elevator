@@ -7,7 +7,7 @@ Animation is only available for HTML-based documents.
 ## Installation
 
 ```sh
-quarto add mcanouil/quarto-elevator@1.7.0
+quarto add mcanouil/quarto-elevator@1.7.1
 ```
 
 This will install the extension under the `_extensions` subdirectory.
