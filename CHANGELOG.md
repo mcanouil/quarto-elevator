@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- fix: A wrong option no longer makes Quarto 2 end with an error. Both versions of Quarto now show a warning and write the page.
+
 ## 1.7.1 (2026-12-30)
 
 - fix: Play the bundled sounds under Quarto 2. (#65)
