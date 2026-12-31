@@ -1,5 +1,9 @@
 project:
   type: default
   output-dir: _site
+  # docs/ is a separate project, with extensions that need a newer Quarto.
+  render:
+    - "*.qmd"
+    - "!docs/"
   resources:
     - BossaBossa.mp3
